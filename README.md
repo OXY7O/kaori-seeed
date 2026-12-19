@@ -52,6 +52,12 @@ A minimal ESP32-S3 starter project is available for build-only validation. See [
 
 Run the initial repository-only check from the root with `python3 scripts/check_repository.py` (Python 3.9+). See [Development](docs/DEVELOPMENT.md) and [Testing](docs/TESTING.md).
 
+## Repository workflow
+
+KAORI Seeed is a monorepo using single-branch trunk-based development. `main` is the only remote branch; authorized maintainers integrate small issue-linked commits directly. Active rulesets prevent deletion of main, non-fast-forward updates, merge commits and creation of other remote branches. CI validates after push; a failing trunk must be repaired before unrelated changes or releases.
+
+See [Delivery governance](docs/engineering/DELIVERY.md) for the verified ruleset baseline and release policy.
+
 ## Roadmap & release
 
 The project is in planning and engineering foundation. Track [v0.0.1 readiness (#1)](https://github.com/OXY7O/kaori-seeed/issues/1). No firmware release, hardware acceptance or battery-life guarantee is claimed. Repository checks do not certify firmware or hardware.
@@ -62,6 +68,7 @@ The [release roadmap](docs/KAORI-SEEED-BLUEPRINT.md#11-release-roadmap) starts w
 
 - [Product & Engineering Blueprint v1.0](docs/KAORI-SEEED-BLUEPRINT.md)
 - [Development guide](docs/DEVELOPMENT.md)
+- [Delivery governance](docs/engineering/DELIVERY.md)
 - [Testing and acceptance](docs/TESTING.md)
 - [Physical hardware and recovery checklist](docs/hardware/ACCEPTANCE.md)
 - [Changelog](CHANGELOG.md)
