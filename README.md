@@ -54,7 +54,7 @@ Run the initial repository-only check from the root with `python3 scripts/check_
 
 ## Repository workflow
 
-KAORI Seeed is a trunk-based monorepo. `main` is the only permanent branch; short-lived issue-linked work branches and Dependabot branches enter main through mandatory PRs, independent approval by @donibawono and CI. Squash merge and delete the branch after integration. Direct pushes are prohibited. Required check enforcement is pending bootstrap validation.
+KAORI Seeed is a trunk-based monorepo. `main` is the only permanent branch; short-lived issue-linked work branches and Dependabot branches enter main through mandatory PRs, independent approval by @donibawono and CI. Squash merge and delete the branch after integration. Direct pushes are prohibited. Required repository and firmware-build checks are active with strict up-to-date policy.
 
 See [Delivery governance](docs/engineering/DELIVERY.md) for the verified ruleset baseline and release policy.
 
