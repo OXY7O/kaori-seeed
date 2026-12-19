@@ -8,7 +8,7 @@
 - Every change requires a pull request to main, successful required CI, independent approval by @donibawono, and resolved review conversations. Dismiss stale reviews after new commits; require approval of the latest reviewable push. Doni must not author the PR that he is required to approve.
 - The sole wildcard CODEOWNER is @donibawono. The bootstrap PR adding CODEOWNERS must explicitly receive his approval because the base branch controls code ownership. After merge, GitHub enforces code owner review for subsequent PRs.
 - Squash merge only; auto-delete short-lived branches. No force push, main deletion, or bypass. No automatic bot merge.
-- Before the first merge, verify successful PR CI and configure the observed required check names in the main ruleset. Require current base checks. Verify the merged main SHA afterward.
+- Require current base checks and successful repository and firmware-build contexts. Verify merged main SHA afterward. Bootstrap PR #4 and merged main CI passed.
 
 ## Operator configuration readback
 
@@ -21,7 +21,7 @@ On 2026-12-19 the maintainer supplied readback showing the following active rule
 | [29965434](https://github.com/OXY7O/kaori-seeed/rules/29965434) | Tag immutability |
 | [29965435](https://github.com/OXY7O/kaori-seeed/rules/29965435) | Release tag creation authorization |
 
-Squash-only and delete-on-merge are enabled in the readback. Required status checks are not yet configured. Recheck full effective rules, bypass actors, and tag creation authorization before release. Administrators can still change settings; rule names alone do not prove enforcement.
+Squash-only and delete-on-merge are enabled in the readback. Required status checks repository and firmware-build are active with strict up-to-date policy per operator readback. Recheck full effective rules, bypass actors, and tag creation authorization before release. Administrators can still change settings; rule names alone do not prove enforcement.
 
 ## Daily workflow
 
