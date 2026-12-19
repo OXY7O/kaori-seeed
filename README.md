@@ -48,17 +48,23 @@ See the [architecture and trust boundaries](docs/KAORI-SEEED-BLUEPRINT.md#5-arch
 
 The recommended development environment will be a VS Code Dev Container with a pinned ESP-IDF toolchain and reproducible builds. A host simulator is planned for UI development and regression testing before physical hardware UAT.
 
-Toolchain setup, build commands, and flashing procedures are not yet available. Factory firmware backup and validated recovery must precede experimental flashing.
+Toolchain setup, firmware build commands, and flashing procedures are not yet available. Factory firmware backup and validated recovery must precede experimental flashing.
+
+Run the initial repository-only check from the root with `python3 scripts/check_repository.py` (Python 3.9+). See [Development](docs/DEVELOPMENT.md) and [Testing](docs/TESTING.md).
 
 ## Roadmap & release
 
-The project is in planning and engineering foundation. No firmware release, hardware acceptance, CI result or battery-life guarantee is claimed.
+The project is in planning and engineering foundation. Track [v0.0.1 readiness (#1)](https://github.com/OXY7O/kaori-seeed/issues/1). No firmware release, hardware acceptance or battery-life guarantee is claimed. Repository checks do not certify firmware or hardware.
 
 The [release roadmap](docs/KAORI-SEEED-BLUEPRINT.md#11-release-roadmap) starts with the engineering foundation, then core firmware, personal companion applications, KAORI integration, productivity, and optional voice features. Stable releases require physical hardware validation and reviewed recovery evidence.
 
 ## Documentation
 
 - [Product & Engineering Blueprint v1.0](docs/KAORI-SEEED-BLUEPRINT.md)
+- [Development guide](docs/DEVELOPMENT.md)
+- [Testing and acceptance](docs/TESTING.md)
+- [Physical hardware and recovery checklist](docs/hardware/ACCEPTANCE.md)
+- [Changelog](CHANGELOG.md)
 - [Hardware baseline and acceptance](docs/KAORI-SEEED-BLUEPRINT.md#2-hardware-baseline-and-acceptance)
 - [Design system](docs/KAORI-SEEED-BLUEPRINT.md#3-design-system-and-interaction)
 - [Quality engineering](docs/KAORI-SEEED-BLUEPRINT.md#9-simulator-and-quality-engineering)
@@ -67,6 +73,6 @@ The [release roadmap](docs/KAORI-SEEED-BLUEPRINT.md#11-release-roadmap) starts w
 
 ## Feedback, security & license
 
-Project contribution and security procedures are pending foundation review. Do not disclose credentials, private operational data, or vulnerability details in public issues.
+See [Contributing](CONTRIBUTING.md) for initial delivery guidance and [Security](SECURITY.md) for confidential reporting. Public contribution acceptance is not yet launched. Do not disclose credentials, private operational data, or vulnerability details in public issues.
 
 KAORI-authored software source is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright, brand exclusions and third-party attribution requirements. KAORI names, trademarks and brand artwork are excluded from the software license. Third-party dependencies remain subject to their respective licenses and must be reviewed before incorporation.
