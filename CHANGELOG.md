@@ -16,6 +16,6 @@ All notable project changes are recorded here. This project intends to follow [K
 
 ### Changed
 
-- Adopted single-branch trunk-based monorepo delivery with active main protection and remote branch creation restriction; CI runs after integration to main or manual dispatch.
+- Superseded direct-push governance with PR-gated trunk development, independent Doni CODEOWNER review, squash merge, protected tags and PR/main CI. Added release and quality policies, Dependabot Actions updates and repository validator tests.
 
 No firmware has been released. Hardware and recovery acceptance remain pending.
