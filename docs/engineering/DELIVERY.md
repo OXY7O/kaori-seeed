@@ -1,40 +1,30 @@
 # Repository and delivery governance
 
-**Decision:** accepted 2026-12-19. Single-branch trunk-based development in a monorepo. Applies to firmware, simulator, integrations, tests, tooling, assets and documentation.
+**Decision:** 2026-12-19, supersedes the initial direct-push model. Trunk-based monorepo development; main is the only permanent branch. Applies to all repository content.
 
-## Branch policy
+## Branch and review policy
 
-- `main` is the only remote branch and integration trunk. No feature, develop, staging or release branches. Authorized maintainers push small, issue-linked, fast-forward commits directly to main.
-- Do not force push, delete main, or introduce merge commits. No bypass actors. Local unpushed work is not a release or an alternate integration branch.
-- Pull requests are not the normal delivery path; external contribution acceptance is not launched. Fork proposals do not authorize integration.
-- CI is post-integration, not an admission gate. Required pre-push GitHub status checks and mandatory PRs are deliberately not configured for this direct-push model. A failing main blocks subsequent unrelated work and release; fix forward or revert with a new commit.
-- Use Conventional Commits, scoped changes, local validation and GitHub Issues for evidence and review.
+- No direct push to main. Use a short-lived issue-linked `work/<issue>-<slug>` branch or an authorized Dependabot branch; no permanent develop, staging or release branches.
+- Every change requires a pull request to main, successful required CI, independent approval by @donibawono, and resolved review conversations. Dismiss stale reviews after new commits; require approval of the latest reviewable push. Doni must not author the PR that he is required to approve.
+- The sole wildcard CODEOWNER is @donibawono. The bootstrap PR adding CODEOWNERS must explicitly receive his approval because the base branch controls code ownership. After merge, GitHub enforces code owner review for subsequent PRs.
+- Squash merge only; auto-delete short-lived branches. No force push, main deletion, or bypass. No automatic bot merge.
+- Before the first merge, verify successful PR CI and configure the observed required check names in the main ruleset. Require current base checks. Verify the merged main SHA afterward.
 
-## Verified ruleset baseline
+## Operator configuration readback
 
-The maintainer's GitHub CLI output dated 2026-12-19 reports default branch main, branch inventory containing only main, and the following active repository rulesets with empty bypass actor lists:
+On 2026-12-19 the maintainer supplied readback showing the following active rulesets:
 
-| Ruleset | Scope | Effective rules |
-|---|---|---|
-| [KAORI Trunk Protection (29965052)](https://github.com/OXY7O/kaori-seeed/rules/29965052) | refs/heads/main | deletion, non_fast_forward, required_linear_history |
-| [KAORI Single Branch Policy (29965053)](https://github.com/OXY7O/kaori-seeed/rules/29965053) | all branches except refs/heads/main | creation |
+| Ruleset | Purpose |
+|---|---|
+| [29965052](https://github.com/OXY7O/kaori-seeed/rules/29965052) | Main deletion, non-fast-forward, linear history, mandatory PR, code owner review, 1 approval, latest push approval, stale-review dismissal, resolved discussions, squash |
+| [29965053](https://github.com/OXY7O/kaori-seeed/rules/29965053) | Restrict creation outside main, work/* and Dependabot namespaces |
+| [29965434](https://github.com/OXY7O/kaori-seeed/rules/29965434) | Tag immutability |
+| [29965435](https://github.com/OXY7O/kaori-seeed/rules/29965435) | Release tag creation authorization |
 
-This records operator-provided readback evidence, not independent destructive enforcement tests. Recheck effective rules, including inherited organization rules, after changes. Administrators may still be able to edit rulesets; no bypass is not an immutable administrative lock.
-
-```sh
-REPO=OXY7O/kaori-seeed
-gh api "repos/$REPO/branches" --paginate --jq '.[].name'
-gh api "repos/$REPO/rulesets" --paginate --jq '.[] | {id,name,enforcement}'
-gh api "repos/$REPO/rules/branches/main" --jq '.[].type'
-gh api "repos/$REPO/rules/branches/develop" --jq '.[].type'
-```
+Squash-only and delete-on-merge are enabled in the readback. Required status checks are not yet configured. Recheck full effective rules, bypass actors, and tag creation authorization before release. Administrators can still change settings; rule names alone do not prove enforcement.
 
 ## Daily workflow
 
-From a clean local main, synchronize with `git pull --ff-only`. Implement the accepted issue, run applicable local checks, inspect the diff, and commit. Fetch before pushing; if remote main has advanced, reconcile unpublished commits with rebase, resolve conflicts and rerun validation. Push normally, never force. Verify CI for the exact pushed SHA; record results and review in the issue. If a gate fails, stop unrelated integration and repair or revert. Do not close an issue until its acceptance criteria are met or explicitly deferred by the maintainer.
+Synchronize main with `git pull --ff-only`; create the issue-linked work branch; implement small changes, run local checks, review the diff, and commit using Conventional Commits. Open a PR and request @donibawono. If the base advances, incorporate the current base on the work branch and re-run checks; do not rewrite main. Obtain fresh approval after changes, verify required CI, then squash merge and delete the branch. Record acceptance evidence. If main fails, stop unrelated work and repair or revert through another reviewed PR.
 
-## Releases
-
-Use Semantic Versioning, reviewed Git tags and GitHub Releases, not release branches. Release only an explicitly accepted commit with exact-head CI, applicable hardware UAT, recovery evidence and verified artifacts. Tag protection/signing policy and release automation are separate future controls. No release is implied by a push to main.
-
-See [Development](../DEVELOPMENT.md), [Testing](../TESTING.md), [Contributing](../../CONTRIBUTING.md) and [Blueprint](../KAORI-SEEED-BLUEPRINT.md).
+See [Development](../DEVELOPMENT.md), [Testing](../TESTING.md), [Quality](QUALITY.md), [Release](RELEASE.md) and [Contributing](../../CONTRIBUTING.md).
