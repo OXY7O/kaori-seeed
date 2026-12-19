@@ -42,5 +42,7 @@ jobs:
           persist-credentials: false
       - name: Build ESP32-S3 starter (no flashing)
         run: |
-          docker run --rm -v "$PWD/firmware:/project" -w /project espressif/idf:v5.4.5 idf.py build
+          image="$(cat firmware/sdk-image.txt)"
+          [[ "$image" =~ ^espressif/idf:v5\.4\.5@sha256:[0-9a-f]{64}$ ]]
+          docker run --rm -v "$PWD/firmware:/project" -w /project "$image" idf.py build
           test -s firmware/build/kaori_seeed.bin
