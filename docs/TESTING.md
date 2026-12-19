@@ -16,7 +16,7 @@ Every result must identify the exact commit, toolchain, target board/revision (f
 
 ## Trunk integration
 
-Local checks precede a PR to main. Require successful PR CI and independent Doni approval, then squash merge and verify CI on the merged main SHA. Required check enforcement is pending observed bootstrap results. If main fails, stop unrelated changes and fix forward or revert through a reviewed PR. Release qualification requires accepted CI and applicable physical evidence. See [Delivery governance](engineering/DELIVERY.md) and [Quality](engineering/QUALITY.md).
+Local checks precede a PR to main. Require successful PR CI and independent Doni approval, then squash merge and verify CI on the merged main SHA. Required repository and firmware-build checks are active. If main fails, stop unrelated changes and fix forward or revert through a reviewed PR. Release qualification requires accepted CI and applicable physical evidence. See [Delivery governance](engineering/DELIVERY.md) and [Quality](engineering/QUALITY.md).
 
 ## Regression expectations
 
