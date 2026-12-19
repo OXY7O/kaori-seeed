@@ -11,6 +11,7 @@
   <img alt="Target: ESP32-S3" src="https://img.shields.io/badge/Target-ESP32--S3-475569?logo=espressif&amp;logoColor=white" />
   <img alt="Display: E-Ink" src="https://img.shields.io/badge/Display-E--Ink-475569" />
   <img alt="Framework candidate: ESP-IDF" src="https://img.shields.io/badge/Framework-ESP--IDF-7C3AED" />
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-7C3AED" /></a>
 </p>
 
 <p align="center">
@@ -68,4 +69,4 @@ The [release roadmap](docs/KAORI-SEEED-BLUEPRINT.md#11-release-roadmap) starts w
 
 Project contribution and security procedures are pending foundation review. Do not disclose credentials, private operational data, or vulnerability details in public issues.
 
-Apache-2.0 is a proposed software license, pending upstream dependency and rights review. No software license grant is asserted yet. KAORI names and brand artwork are separate from software licensing; third-party assets retain their respective rights.
+KAORI-authored software source is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright, brand exclusions and third-party attribution requirements. KAORI names, trademarks and brand artwork are excluded from the software license. Third-party dependencies remain subject to their respective licenses and must be reviewed before incorporation.
