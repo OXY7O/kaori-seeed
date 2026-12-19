@@ -40,7 +40,7 @@ From the repository root:
 python3 scripts/check_repository.py
 ```
 
-This checks documentation and branding, not firmware. CI has a separate build-only job using the official ESP-IDF image. Container use in CI does not require a local Dev Container. Image tag is version-pinned, not digest-pinned; bit-for-bit reproducibility is not yet demonstrated.
+This checks documentation and branding, not firmware. CI has a separate build-only job using the official ESP-IDF image. Container use in CI does not require a local Dev Container. CI and candidate builds use the digest lock in [firmware/sdk-image.txt](../firmware/sdk-image.txt). Native development uses ESP-IDF v5.4.5; bit-for-bit reproducibility is not yet demonstrated.
 
 ## Hardware arrival
 
@@ -48,4 +48,4 @@ Follow [hardware acceptance](hardware/ACCEPTANCE.md) first: identify revision, t
 
 ## Delivery
 
-Issue → synchronize main → short-lived work branch → local tests → PR to main → required CI and independent Doni approval → squash merge and auto-delete branch → verify merged main CI → hardware UAT when applicable → explicit release approval. Use `git pull --ff-only` on main before work. Never push directly to main. See [Delivery governance](engineering/DELIVERY.md), [Contributing](../CONTRIBUTING.md), [Testing](TESTING.md) and [Blueprint](KAORI-SEEED-BLUEPRINT.md). Required CI contexts must be configured after bootstrap verification; release automation is not configured.
+Issue → synchronize main → short-lived work branch → local tests → PR to main → required CI and independent Doni approval → squash merge and auto-delete branch → verify merged main CI → hardware UAT when applicable → explicit release approval. Use `git pull --ff-only` on main before work. Never push directly to main. See [Delivery governance](engineering/DELIVERY.md), [Contributing](../CONTRIBUTING.md), [Testing](TESTING.md) and [Blueprint](KAORI-SEEED-BLUEPRINT.md). Required repository and firmware-build checks are active. The manual build-only candidate workflow does not publish releases.
