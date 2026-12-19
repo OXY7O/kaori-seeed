@@ -94,7 +94,7 @@ Proposed technology baseline (not dependency lock):
 - Lightweight E-Ink canvas; evaluate reuse of official display/UI components before committing to custom rendering. Pre-generated bitmap font subsets.
 - ESP HTTPS client, cJSON, optional MQTT; local/BLE provisioning; NVS configuration, LittleFS candidate for internal files, FATFS for MicroSD.
 - Unity tests, SDL2 candidate host simulator, VS Code Dev Container, GitHub Actions, Markdown/ADRs, semantic versioning.
-- Apache-2.0 proposed, pending upstream driver, dependency, font and icon license review; no license grant asserted by this document.
+- Apache-2.0 adopted for KAORI-authored software source; see [LICENSE](../LICENSE) and [NOTICE](../NOTICE). Brand artwork is excluded. Upstream driver, dependency, font and icon licensing remains subject to review.
 
 ## 6. KAORI integration and trust boundaries
 
@@ -238,4 +238,4 @@ References are starting points from the planning discussion; pin and verify upst
 
 ## 14. Decision register
 
-Accepted for recording: KAORI Seeed concept, Sticky as the initial target and the product/engineering direction. Proposed, not final: API, technology versions, licenses, button mapping, UI details, power profile, partition design, roadmap sequencing and multi-board support. No firmware, integrations, hardware UAT or release are claimed by this blueprint.
+Accepted for recording: KAORI Seeed concept, Sticky as the initial target and the product/engineering direction. Apache-2.0 is adopted for KAORI-authored software source; third-party licensing remains subject to review. Proposed, not final: API, technology versions, button mapping, UI details, power profile, partition design, roadmap sequencing and multi-board support. No firmware, integrations, hardware UAT or release are claimed by this blueprint.
