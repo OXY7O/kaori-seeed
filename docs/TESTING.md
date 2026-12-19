@@ -14,6 +14,10 @@ Every result must identify the exact commit, toolchain, target board/revision (f
 | Power | Actual current, wake time, refresh cost and battery duty cycle | BLOCKED |
 | Release | Approved UAT, hashes, SBOM, signed artifact/provenance policy | BLOCKED |
 
+## Trunk integration
+
+Local checks precede direct push to main; GitHub Actions validates the exact integrated commit afterward. This is post-integration CI, not a pre-push admission gate. Stop unrelated changes when CI fails, fix forward or revert without rewriting history. Release qualification requires accepted exact-head CI and applicable physical evidence. See [Delivery governance](engineering/DELIVERY.md).
+
 ## Regression expectations
 
 Check stale and unknown states, malformed or oversized payloads, network timeouts, SD removal, low battery, orientation changes and restart persistence. Define measurable memory, flash and power budgets only after baseline measurement. Publish no battery claims without measured evidence.
