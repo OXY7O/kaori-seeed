@@ -16,7 +16,7 @@ Every result must identify the exact commit, toolchain, target board/revision (f
 
 ## Trunk integration
 
-Local checks precede direct push to main; GitHub Actions validates the exact integrated commit afterward. This is post-integration CI, not a pre-push admission gate. Stop unrelated changes when CI fails, fix forward or revert without rewriting history. Release qualification requires accepted exact-head CI and applicable physical evidence. See [Delivery governance](engineering/DELIVERY.md).
+Local checks precede a PR to main. Require successful PR CI and independent Doni approval, then squash merge and verify CI on the merged main SHA. Required check enforcement is pending observed bootstrap results. If main fails, stop unrelated changes and fix forward or revert through a reviewed PR. Release qualification requires accepted CI and applicable physical evidence. See [Delivery governance](engineering/DELIVERY.md) and [Quality](engineering/QUALITY.md).
 
 ## Regression expectations
 
