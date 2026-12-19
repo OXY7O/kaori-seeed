@@ -30,11 +30,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang-format-18 cppcheck
       - name: Check C/C++ formatting and static analysis
         run: bash scripts/check_cpp.sh
-      - name: Test repository validator
+      - name: Test repository and candidate tooling
         run: python3 -m unittest discover -s tests/unit -p 'test_*.py'
 
   firmware-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
