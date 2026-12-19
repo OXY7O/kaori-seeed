@@ -48,4 +48,4 @@ Follow [hardware acceptance](hardware/ACCEPTANCE.md) first: identify revision, t
 
 ## Delivery
 
-Issue → implementation and local tests → PR → exact-head CI → hardware UAT when applicable → explicit release approval. See [Contributing](../CONTRIBUTING.md), [Testing](TESTING.md) and [Blueprint](KAORI-SEEED-BLUEPRINT.md). Branch protection and release automation are not configured by this guide.
+Issue → synchronize main → implementation and local tests → direct fast-forward push to main → exact-head CI → hardware UAT when applicable → explicit release approval. Use `git pull --ff-only` before work, rebase unpublished commits if the remote advances, and never force push. See [Delivery governance](engineering/DELIVERY.md), [Contributing](../CONTRIBUTING.md), [Testing](TESTING.md) and [Blueprint](KAORI-SEEED-BLUEPRINT.md). Branch rulesets are active; release automation is not configured.
