@@ -11,4 +11,7 @@ All notable project changes are recorded here. This project intends to follow [K
 - Apache-2.0 software license and copyright/brand notice.
 - Initial repository contribution, security, development, testing and review guidance.
 
+- Native VS Code / official ESP-IDF workflow, ESP-IDF v5.4.5 baseline and minimal ESP32-S3 build-only starter.
+- Separate CI firmware build check; physical flashing remains gated.
+
 No firmware has been released. Hardware and recovery acceptance remain pending.
