@@ -54,7 +54,7 @@ Run the initial repository-only check from the root with `python3 scripts/check_
 
 ## Repository workflow
 
-KAORI Seeed is a monorepo using single-branch trunk-based development. `main` is the only remote branch; authorized maintainers integrate small issue-linked commits directly. Active rulesets prevent deletion of main, non-fast-forward updates, merge commits and creation of other remote branches. CI validates after push; a failing trunk must be repaired before unrelated changes or releases.
+KAORI Seeed is a trunk-based monorepo. `main` is the only permanent branch; short-lived issue-linked work branches and Dependabot branches enter main through mandatory PRs, independent approval by @donibawono and CI. Squash merge and delete the branch after integration. Direct pushes are prohibited. Required check enforcement is pending bootstrap validation.
 
 See [Delivery governance](docs/engineering/DELIVERY.md) for the verified ruleset baseline and release policy.
 
@@ -69,6 +69,8 @@ The [release roadmap](docs/KAORI-SEEED-BLUEPRINT.md#11-release-roadmap) starts w
 - [Product & Engineering Blueprint v1.0](docs/KAORI-SEEED-BLUEPRINT.md)
 - [Development guide](docs/DEVELOPMENT.md)
 - [Delivery governance](docs/engineering/DELIVERY.md)
+- [Software quality engineering](docs/engineering/QUALITY.md)
+- [Release governance](docs/engineering/RELEASE.md)
 - [Testing and acceptance](docs/TESTING.md)
 - [Physical hardware and recovery checklist](docs/hardware/ACCEPTANCE.md)
 - [Changelog](CHANGELOG.md)

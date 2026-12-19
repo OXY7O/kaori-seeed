@@ -2,6 +2,8 @@ name: Repository Quality
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,8 @@ jobs:
           persist-credentials: false
       - name: Validate repository foundation
         run: python3 scripts/check_repository.py
+      - name: Test repository validator
+        run: python3 -m unittest discover -s tests/unit -p 'test_*.py'
 
   firmware-build:
     runs-on: ubuntu-latest

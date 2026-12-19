@@ -48,4 +48,4 @@ Follow [hardware acceptance](hardware/ACCEPTANCE.md) first: identify revision, t
 
 ## Delivery
 
-Issue → synchronize main → implementation and local tests → direct fast-forward push to main → exact-head CI → hardware UAT when applicable → explicit release approval. Use `git pull --ff-only` before work, rebase unpublished commits if the remote advances, and never force push. See [Delivery governance](engineering/DELIVERY.md), [Contributing](../CONTRIBUTING.md), [Testing](TESTING.md) and [Blueprint](KAORI-SEEED-BLUEPRINT.md). Branch rulesets are active; release automation is not configured.
+Issue → synchronize main → short-lived work branch → local tests → PR to main → required CI and independent Doni approval → squash merge and auto-delete branch → verify merged main CI → hardware UAT when applicable → explicit release approval. Use `git pull --ff-only` on main before work. Never push directly to main. See [Delivery governance](engineering/DELIVERY.md), [Contributing](../CONTRIBUTING.md), [Testing](TESTING.md) and [Blueprint](KAORI-SEEED-BLUEPRINT.md). Required CI contexts must be configured after bootstrap verification; release automation is not configured.

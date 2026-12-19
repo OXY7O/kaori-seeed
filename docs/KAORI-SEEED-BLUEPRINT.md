@@ -178,7 +178,7 @@ kaori-seeed/
   .gitignore
 ```
 
-This is a target layout, not a requirement to create empty directories. Introduce components only with meaningful content. Public repository must use synthetic fixtures, no device dumps or credentials. Keep dependencies pinned and documented. The monorepo uses single-branch trunk-based development: main is the only remote branch, with direct fast-forward integration and post-push CI. See [Delivery governance](engineering/DELIVERY.md).
+This is a target layout, not a requirement to create empty directories. Introduce components only with meaningful content. Public repository must use synthetic fixtures, no device dumps or credentials. Keep dependencies pinned and documented. The monorepo uses trunk-based development: main is the only permanent branch, with temporary issue-linked work branches, mandatory PR, required CI, independent Doni approval and squash merge. See [Delivery governance](engineering/DELIVERY.md).
 
 ## 9. Simulator and quality engineering
 
@@ -186,7 +186,7 @@ Desktop simulator shares application/UI logic with firmware and models portrait/
 
 Quality gates: clang-format; clang-tidy/cppcheck; Unity unit tests; mocked integration and JSON schema contract tests; framebuffer snapshots; reproducible target cross-build; heap/PSRAM/stack and firmware-size regressions; secret/dependency scanning; license review; hardware-in-the-loop, measured power and recovery tests; SHA-256, SBOM and provenance for release artifacts.
 
-Lifecycle: issue with acceptance criteria → implementation and local tests → simulator/UI review when applicable → direct push to main → exact-head CI → artifact verification → physical hardware UAT → release approval. No feature, staging or release branches; fix forward or revert on CI failure. Do not substitute simulated PASS for hardware PASS. Track blocked/deferred tests and evidence.
+Lifecycle: issue with acceptance criteria → implementation and local tests → simulator/UI review when applicable → mandatory PR → required CI and independent Doni approval → squash merge to main → merged-head CI → artifact verification → physical hardware UAT → release approval. No permanent development, staging or release branches; delete temporary work branches after merge. Fix forward or revert through a reviewed PR on CI failure. Do not substitute simulated PASS for hardware PASS. Track blocked/deferred tests and evidence.
 
 ## 10. Firmware lifecycle and recovery
 
@@ -238,4 +238,4 @@ References are starting points from the planning discussion; pin and verify upst
 
 ## 14. Decision register
 
-Accepted for recording: KAORI Seeed concept, Sticky as the initial target, the product/engineering direction, and single-branch trunk-based monorepo governance (2026-12-19). Apache-2.0 is adopted for KAORI-authored software source; third-party licensing remains subject to review. Proposed, not final: API, technology versions, button mapping, UI details, power profile, partition design, roadmap sequencing and multi-board support. No firmware, integrations, hardware UAT or release are claimed by this blueprint.
+Accepted for recording: KAORI Seeed concept, Sticky as the initial target, the product/engineering direction, and PR-gated trunk-based monorepo governance with independent Doni approval (2026-12-19). Apache-2.0 is adopted for KAORI-authored software source; third-party licensing remains subject to review. Proposed, not final: API, technology versions, button mapping, UI details, power profile, partition design, roadmap sequencing and multi-board support. No firmware, integrations, hardware UAT or release are claimed by this blueprint.
