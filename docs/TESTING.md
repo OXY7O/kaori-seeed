@@ -4,8 +4,8 @@ Every result must identify the exact commit, toolchain, target board/revision (f
 
 | Gate | Required evidence | Initial status |
 |---|---|---|
-| Repository | Required files, valid local links and SVG | Initial check planned |
-| Build | Pinned toolchain, reproducible build, partition budget | NOT RUN |
+| Repository | Required files, valid local links and SVG | CI configured; verify exact head |
+| Build | ESP-IDF v5.4.5 ESP32-S3 starter cross-build; reproducibility and board partition budget separate | CI configured; verify exact head |
 | Unit | Application logic, schema, lifecycle and error paths | NOT RUN |
 | Simulator | Portrait/landscape and offline/low-battery/timeout cases | NOT RUN |
 | Security | Secret/dependency/license review, TLS failure, scoped tokens | NOT RUN |
