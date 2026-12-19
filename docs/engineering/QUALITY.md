@@ -1,0 +1,20 @@
+# Software quality engineering
+
+Related work: [#3](https://github.com/OXY7O/kaori-seeed/issues/3). The initial PR admission baseline is repository validation plus ESP32-S3 starter cross-build. Both must succeed on the PR's current head/merge candidate before squash merge; verify the merged main SHA afterward. The repository administrator must configure required check contexts after observing successful bootstrap runs.
+
+| Control | Baseline / status |
+|---|---|
+| Repository policy, local links, SVG | Existing Python validation |
+| Python validator unit tests | Added in bootstrap |
+| ESP-IDF v5.4.5 build | Existing official image, version tag only; digest pin pending |
+| C/C++ formatting and static analysis | Pending tool pin and baseline |
+| Host and embedded unit tests | Pending application implementation |
+| GitHub secret scanning / push protection | Enabled per operator readback |
+| Dependabot alerts / security updates | Enabled per operator readback; Actions update config added |
+| CodeQL | Default setup configured; detected languages empty in readback; verify actual analyses |
+| Dependency review | Pending workflow and coverage validation |
+| Size / memory / visual regression | Pending measured budgets, simulator and hardware |
+| Hardware UAT / power / recovery | Blocked until physical device and recovery readiness |
+| SBOM / provenance / release signing | Pending release implementation |
+
+No privileged pull_request_target workflow, production secrets, shared self-hosted runner or automatic bot merge. Review dependency changes through the same PR gate. A passing starter build is not hardware validation. No unsupported checks are reported as passed. See [Testing](../TESTING.md), [Delivery](DELIVERY.md), [Release](RELEASE.md).
