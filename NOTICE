@@ -1,0 +1,19 @@
+KAORI Seeed
+
+Copyright 2026 Lethisa (KAORI original author and rights holder; GitHub: @lethisa).
+
+KAORI-authored software source is licensed under Apache License, Version 2.0 (LICENSE).
+Third-party code, fonts, icons, drivers and other assets retain their respective
+upstream licenses and required notices. Review and preserve those notices before
+incorporating or redistributing third-party components.
+
+KAORI and OXY7O names, logos, trademarks and brand artwork, including the
+KAORI Seeed logo in assets/branding/, are excluded from the software source
+license. Apache License 2.0 Section 6 also limits trademark rights.
+Seek separate permission for protected brand use.
+
+Seeed Studio and reTerminal are third-party product and brand names used to
+identify the target hardware. This is an independent firmware project.
+
+Source licensing does not grant access to hosted services, internal credentials,
+production infrastructure, private operational records or support obligations.
