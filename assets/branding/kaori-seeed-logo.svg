@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-labelledby="title">
+  <title id="title">KAORI Seeed</title>
+  <defs>
+    <linearGradient id="g1" x1="180" y1="180" x2="844" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B99BFF"/>
+      <stop offset="1" stop-color="#8E66FF"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="180" y1="180" x2="844" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="180" y1="844" x2="844" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="844" y1="844" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5120C9"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <!-- Preserve the KAORI four-tile Violet identity; the central glyph is an E-Ink companion. -->
+  <rect x="180" y="180" width="304" height="304" rx="68" fill="url(#g1)"/>
+  <rect x="540" y="180" width="304" height="304" rx="68" fill="url(#g2)"/>
+  <rect x="180" y="540" width="304" height="304" rx="68" fill="url(#g3)"/>
+  <rect x="540" y="540" width="304" height="304" rx="68" fill="url(#g4)"/>
+  <rect x="338" y="258" width="348" height="508" rx="56" fill="#F8F7FC" stroke="#E5DAFF" stroke-width="14"/>
+  <rect x="380" y="304" width="264" height="368" rx="20" fill="#EDE9F5" stroke="#5B21B6" stroke-width="12"/>
+  <rect x="414" y="346" width="196" height="28" rx="14" fill="#5B21B6"/>
+  <path d="M414 416H610M414 462H566M414 508H610" stroke="#7C3AED" stroke-width="18" stroke-linecap="round"/>
+  <rect x="414" y="558" width="42" height="70" rx="8" fill="#B99BFF"/>
+  <rect x="471" y="538" width="42" height="90" rx="8" fill="#8E66FF"/>
+  <rect x="528" y="522" width="42" height="106" rx="8" fill="#5B21B6"/>
+  <rect x="471" y="706" width="82" height="15" rx="7.5" fill="#7C3AED"/>
+</svg>
