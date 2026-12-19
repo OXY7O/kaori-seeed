@@ -90,10 +90,10 @@ flowchart TD
 Application logic must depend on interfaces, not board pin numbers. Board support implements display, touch, buttons, RTC, audio, sensors, storage and power contracts. Host simulator implements compatible mock interfaces. Use bounded queues, explicit resource ownership, timeouts and cancellation; avoid unmanaged background polling. Define memory, storage and flash budgets after baseline measurements. Additional boards require independently validated BSP, display, input, power and recovery profiles.
 
 Proposed technology baseline (not dependency lock):
-- C/C++17, ESP-IDF 5.4.x (candidate based on upstream demo; verify supported patch and pin), FreeRTOS, CMake/Ninja.
+- C/C++17, ESP-IDF v5.4.5 (initial pinned development baseline; Sticky BSP compatibility pending physical validation), FreeRTOS, CMake/Ninja.
 - Lightweight E-Ink canvas; evaluate reuse of official display/UI components before committing to custom rendering. Pre-generated bitmap font subsets.
 - ESP HTTPS client, cJSON, optional MQTT; local/BLE provisioning; NVS configuration, LittleFS candidate for internal files, FATFS for MicroSD.
-- Unity tests, SDL2 candidate host simulator, VS Code Dev Container, GitHub Actions, Markdown/ADRs, semantic versioning.
+- Unity tests, SDL2 candidate host simulator, native VS Code + official ESP-IDF extension, optional Dev Container, GitHub Actions, Markdown/ADRs, semantic versioning.
 - Apache-2.0 adopted for KAORI-authored software source; see [LICENSE](../LICENSE) and [NOTICE](../NOTICE). Brand artwork is excluded. Upstream driver, dependency, font and icon licensing remains subject to review.
 
 ## 6. KAORI integration and trust boundaries
@@ -154,7 +154,7 @@ Intervals are configurable proposals, not measured guarantees. Display last upda
 
 ```text
 kaori-seeed/
-  .devcontainer/
+  .devcontainer/ (optional, only if needed)
   .github/workflows/
   firmware/
     main/
@@ -213,7 +213,7 @@ No dates promised. Release qualification requires evidence and scope review; roa
 ## 12. Initial engineering backlog
 
 - [ ] Review product charter and architecture; record ADRs and repository governance.
-- [ ] Establish ESP-IDF Dev Container and toolchain pin; review upstream drivers/licenses.
+- [ ] Validate native VS Code + ESP-IDF v5.4.5 setup and minimal build; review upstream drivers/licenses. Dev Container is optional.
 - [ ] Implement reproducible minimal target firmware build.
 - [ ] Implement host simulator foundation and synthetic fixtures.
 - [ ] Define E-Ink design system and portrait/landscape screen specifications.
