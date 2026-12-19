@@ -1,0 +1,28 @@
+name: Engineering Candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and capture SDK identity
+        run: |
+          docker pull espressif/idf:v5.4.5
+          image="$(docker image inspect espressif/idf:v5.4.5 --format '{{index .RepoDigests 0}}')"
+          test -n "$image"
+          docker run --rm -v "$PWD/firmware:/project" -w /project "$image" idf.py build
+          python3 scripts/package_candidate.py --build firmware/build --output candidate --sha "$GITHUB_SHA" --image "$image"
+          (cd candidate && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: engineering-build-only-${{ github.sha }}
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 7

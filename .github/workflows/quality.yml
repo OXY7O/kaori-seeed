@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   repository:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -19,6 +19,10 @@ jobs:
           persist-credentials: false
       - name: Validate repository foundation
         run: python3 scripts/check_repository.py
+      - name: Install C/C++ quality tools
+        run: sudo apt-get update && sudo apt-get install -y clang-format-18 cppcheck
+      - name: Check C/C++ formatting and static analysis
+        run: bash scripts/check_cpp.sh
       - name: Test repository validator
         run: python3 -m unittest discover -s tests/unit -p 'test_*.py'
 

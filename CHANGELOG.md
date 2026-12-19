@@ -18,4 +18,6 @@ All notable project changes are recorded here. This project intends to follow [K
 
 - Superseded direct-push governance with PR-gated trunk development, independent Doni CODEOWNER review, squash merge, protected tags and PR/main CI. Added release and quality policies, Dependabot Actions updates and repository validator tests.
 
+- Added C/C++ formatting and static analysis checks and manual build-only candidate packaging with SHA-256 and resolved SDK image identity.
+
 No firmware has been released. Hardware and recovery acceptance remain pending.

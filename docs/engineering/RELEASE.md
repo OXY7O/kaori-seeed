@@ -16,4 +16,4 @@ The operator's configuration readback on 2026-12-19 reports active tag rulesets 
 
 Never auto-publish on push or tag alone, mutate an accepted tag, or replace published immutable assets. Correct defects with a new reviewed version. Signing and key management require separate review; never put private keys or device backups in Git.
 
-Release workflow, artifact promotion, signing and physical acceptance are not yet implemented. Do not publish firmware before these gates are met.
+Engineering Candidate is a manual main-only build workflow, not publication. It records the resolved SDK image digest and source SHA, packages the application binary and SHA-256 manifest, and uploads a short-lived Actions artifact explicitly marked build-only. It does not create tags or releases. Persistent digest pinning, SBOM, provenance, artifact promotion, signing and physical acceptance remain pending. Do not flash candidate artifacts. Do not publish firmware before these gates are met.

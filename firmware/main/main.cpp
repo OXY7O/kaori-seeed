@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-#include "esp_log.h"
 #include "esp_idf_version.h"
+#include "esp_log.h"
 
 extern "C" void app_main(void)
 {
