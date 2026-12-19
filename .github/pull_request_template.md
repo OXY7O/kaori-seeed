@@ -1,6 +1,6 @@
-# External proposal (not the normal integration path)
+# KAORI Seeed change proposal
 
-KAORI Seeed uses direct-to-main single-branch trunk development. Repository feature branches are blocked and public contribution acceptance is not launched. A fork proposal does not authorize merging or integration; maintainers review the issue and adopt accepted changes through the trunk workflow.
+Use an issue-linked temporary branch; target main. Independent review by @donibawono and required CI are mandatory. Public contribution acceptance remains controlled.
 
 ## Scope
 
@@ -24,4 +24,4 @@ Risk, rollback plan, unresolved limitations:
 
 ## Acceptance
 
-Maintainer acceptance is required before adoption into main. CI on the integrated exact SHA, physical UAT and release authorization remain separate.
+Independent Doni approval after the latest reviewable push, required PR CI and resolved discussions precede squash merge. Merged main CI, physical UAT and release authorization remain separate.
