@@ -30,11 +30,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y clang-format-18 cppcheck
       - name: Check C/C++ formatting and static analysis
         run: bash scripts/check_cpp.sh
-      - name: Test repository validator
+      - name: Test repository and candidate tooling
         run: python3 -m unittest discover -s tests/unit -p 'test_*.py'
 
   firmware-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,5 +42,7 @@ jobs:
           persist-credentials: false
       - name: Build ESP32-S3 starter (no flashing)
         run: |
-          docker run --rm -v "$PWD/firmware:/project" -w /project espressif/idf:v5.4.5 idf.py build
+          image="$(cat firmware/sdk-image.txt)"
+          [[ "$image" =~ ^espressif/idf:v5\.4\.5@sha256:[0-9a-f]{64}$ ]]
+          docker run --rm -v "$PWD/firmware:/project" -w /project "$image" idf.py build
           test -s firmware/build/kaori_seeed.bin

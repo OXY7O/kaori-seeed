@@ -19,6 +19,9 @@ REQUIRED = (
     ".github/workflows/quality.yml", ".github/CODEOWNERS", ".github/dependabot.yml",
     "docs/engineering/DELIVERY.md", "docs/engineering/QUALITY.md",
     "docs/engineering/RELEASE.md", "tests/unit/test_check_repository.py",
+    "firmware/sdk-image.txt", ".github/workflows/candidate.yml",
+    "scripts/package_candidate.py", "tests/unit/test_package_candidate.py",
+    ".clang-format", "scripts/check_cpp.sh",
 )
 
 

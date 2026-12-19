@@ -20,4 +20,6 @@ All notable project changes are recorded here. This project intends to follow [K
 
 - Added C/C++ formatting and static analysis checks and manual build-only candidate packaging with SHA-256 and resolved SDK image identity.
 
+- Pin the CI and candidate ESP-IDF image by digest; add candidate packaging regression tests, SDK/source SPDX inventories and GitHub provenance attestation.
+
 No firmware has been released. Hardware and recovery acceptance remain pending.
