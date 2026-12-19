@@ -1,0 +1,3 @@
+CONFIG_IDF_TARGET="esp32s3"
+# Generic starter only. Do not infer board flash layout, PSRAM or GPIO settings.
+# Physical flashing is gated by docs/hardware/ACCEPTANCE.md.
