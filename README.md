@@ -46,9 +46,9 @@ See the [architecture and trust boundaries](docs/KAORI-SEEED-BLUEPRINT.md#5-arch
 
 ## Development
 
-The recommended development environment will be a VS Code Dev Container with a pinned ESP-IDF toolchain and reproducible builds. A host simulator is planned for UI development and regression testing before physical hardware UAT.
+The primary development environment is native VS Code with the official ESP-IDF extension and ESP-IDF v5.4.5. Open the `firmware/` directory as the VS Code project. Dev Containers are optional, not required. A host simulator is planned for UI development and regression testing before physical hardware UAT.
 
-Toolchain setup, firmware build commands, and flashing procedures are not yet available. Factory firmware backup and validated recovery must precede experimental flashing.
+A minimal ESP32-S3 starter project is available for build-only validation. See [firmware quick start](firmware/README.md) for build commands. Do not flash the generic starter: factory firmware backup, validated recovery and board-specific configuration must precede experimental flashing.
 
 Run the initial repository-only check from the root with `python3 scripts/check_repository.py` (Python 3.9+). See [Development](docs/DEVELOPMENT.md) and [Testing](docs/TESTING.md).
 
