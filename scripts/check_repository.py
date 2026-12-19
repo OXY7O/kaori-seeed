@@ -13,6 +13,10 @@ REQUIRED = (
     "docs/hardware/ACCEPTANCE.md", "assets/branding/kaori-seeed-logo.svg",
     ".github/pull_request_template.md", ".github/ISSUE_TEMPLATE/engineering.md",
     ".github/ISSUE_TEMPLATE/config.yml",
+    "firmware/README.md", "firmware/CMakeLists.txt", "firmware/main/CMakeLists.txt",
+    "firmware/main/main.cpp", "firmware/sdkconfig.defaults",
+    "firmware/.vscode/extensions.json", "firmware/.vscode/settings.json",
+    ".github/workflows/quality.yml",
 )
 
 
