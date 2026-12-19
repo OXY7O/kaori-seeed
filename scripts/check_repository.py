@@ -16,7 +16,9 @@ REQUIRED = (
     "firmware/README.md", "firmware/CMakeLists.txt", "firmware/main/CMakeLists.txt",
     "firmware/main/main.cpp", "firmware/sdkconfig.defaults",
     "firmware/.vscode/extensions.json", "firmware/.vscode/settings.json",
-    ".github/workflows/quality.yml",
+    ".github/workflows/quality.yml", ".github/CODEOWNERS", ".github/dependabot.yml",
+    "docs/engineering/DELIVERY.md", "docs/engineering/QUALITY.md",
+    "docs/engineering/RELEASE.md", "tests/unit/test_check_repository.py",
 )
 
 
