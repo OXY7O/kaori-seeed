@@ -1,0 +1,40 @@
+# ESP-IDF generated outputs (commit intentional sdkconfig.defaults, not local sdkconfig)
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+compile_commands.json
+.cache/
+# Native and simulator build artifacts
+cmake-build-*/
+*.o
+*.a
+*.elf
+*.map
+*.bin
+*.hex
+*.uf2
+*.img
+*.dump
+# Private backups, diagnostics and local credentials
+backup/
+backups/
+recovery-private/
+evidence-private/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# Python and editor/OS local state
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
